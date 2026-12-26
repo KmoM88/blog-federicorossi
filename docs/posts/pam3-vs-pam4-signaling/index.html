@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080a" />
+    <title>PAM3 vs PAM4 in High-Speed Signaling &amp; Modern Protocols // MAGI FIELD LOGS</title>
+    <link rel="canonical" href="https://blog.federicorossi.com.ar/posts/pam3-vs-pam4-signaling/" />
+    <meta name="description" content="A technical deep dive into 3-level (PAM3) and 4-level (PAM4) Pulse Amplitude Modulation: Nyquist bandwidth savings, SNR penalties, ternary block coding (3B2T/11B7T), Gray coding, SerDes equalization, FEC, and adoption across USB4 v2, GDDR7, 1000BASE-T1, PCIe 6.0, and 400G/800G Ethernet." />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "PAM3 vs PAM4 in High-Speed Signaling & Modern Protocols", "description": "A technical deep dive into 3-level (PAM3) and 4-level (PAM4) Pulse Amplitude Modulation: Nyquist bandwidth savings, SNR penalties, ternary block coding (3B2T/11B7T), Gray coding, SerDes equalization, FEC, and adoption across USB4 v2, GDDR7, 1000BASE-T1, PCIe 6.0, and 400G/800G Ethernet.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Federico Rossi", "url": "https://federicorossi.com.ar"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blog.federicorossi.com.ar/posts/pam3-vs-pam4-signaling/"}, "url": "https://blog.federicorossi.com.ar/posts/pam3-vs-pam4-signaling/", "keywords": "signal-integrity, electronics, protocols, serdes, pam4, pam3", "image": "https://federicorossi.com.ar/og-image.png"}</script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307080a'/%3E%3Cpolygon points='32,6 56,20 56,44 32,58 8,44 8,20' fill='none' stroke='%23ff9900' stroke-width='4'/%3E%3Cpolygon points='32,16 46,42 18,42' fill='none' stroke='%23ff2a2a' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23ff9900'/%3E%3C/svg%3E"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="MAGI FIELD LOGS" />
+    <meta property="og:title" content="PAM3 vs PAM4 in High-Speed Signaling &amp; Modern Protocols" />
+    <meta property="og:description" content="A technical deep dive into 3-level (PAM3) and 4-level (PAM4) Pulse Amplitude Modulation: Nyquist bandwidth savings, SNR penalties, ternary block coding (3B2T/11B7T), Gray coding, SerDes equalization, FEC, and adoption across USB4 v2, GDDR7, 1000BASE-T1, PCIe 6.0, and 400G/800G Ethernet." />
+    <meta property="og:image" content="https://federicorossi.com.ar/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <link rel="alternate" type="application/rss+xml" title="MAGI FIELD LOGS RSS" href="../../feed.xml" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@500;700&family=Playfair+Display:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <div class="crt-scanlines" aria-hidden="true"></div>
+    <header class="nerv-header">
+      <a href="../../" class="header-left">
+        <span class="badge-alert">NERV // 記事ログ</span>
+        <span class="header-code">MAGI FIELD LOGS</span>
+      </a>
+      <nav class="header-nav" aria-label="Blog navigation">
+        <a href="https://federicorossi.com.ar" rel="noopener noreferrer">HOME ↗</a>
+        
+        <a href="https://cv.federicorossi.com.ar" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        
+        <a href="https://github.com/KmoM88" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        
+        
+        <a href="../../feed.xml">RSS</a>
+        
+      </nav>
+    </header>
+    <div class="hazard-strip" aria-hidden="true"></div>
+
+    <main class="blog-wrap">
+      
+<article class="panel">
+  <div class="panel-bar">
+    <a href="../../" class="back-link">← ALL TRANSMISSIONS</a>
+    <span class="status-ok">2026-12-26 · 8 MIN</span>
+  </div>
+  <div class="panel-body post-article">
+    <header class="article-head">
+      <p class="series-tag">SERIES // SIGNAL INTEGRITY</p>
+      <h1 class="blog-title">PAM3 vs PAM4 in High-Speed Signaling &amp; Modern Protocols</h1>
+      <p class="article-summary">A technical deep dive into 3-level (PAM3) and 4-level (PAM4) Pulse Amplitude Modulation: Nyquist bandwidth savings, SNR penalties, ternary block coding (3B2T/11B7T), Gray coding, SerDes equalization, FEC, and adoption across USB4 v2, GDDR7, 1000BASE-T1, PCIe 6.0, and 400G/800G Ethernet.</p>
+      
+      <div class="tag-bar">
+        
+        <a class="tag-chip" href="../../tags/signal-integrity/">#signal-integrity</a>
+        
+        <a class="tag-chip" href="../../tags/electronics/">#electronics</a>
+        
+        <a class="tag-chip" href="../../tags/protocols/">#protocols</a>
+        
+        <a class="tag-chip" href="../../tags/serdes/">#serdes</a>
+        
+        <a class="tag-chip" href="../../tags/pam4/">#pam4</a>
+        
+        <a class="tag-chip" href="../../tags/pam3/">#pam3</a>
+        
+      </div>
+      
+    </header>
+
+    <div class="prose">
+      <h2>Why Binary NRZ Hit a Physical Wall</h2>
+<p>For decades, high-speed serial links relied on <strong>NRZ (Non-Return-to-Zero, or PAM2)</strong>: two voltage levels representing 1 bit per symbol (Unit Interval, UI). Scaling throughput meant doubling the symbol rate (baud rate), which pushes the signal&#x27;s fundamental <strong>Nyquist frequency</strong> (<code>f_Nyquist = Baud / 2</code>) higher into the channel&#x27;s steepest insertion-loss region.</p>
+<p>On copper PCB traces, backplanes, and passive USB-C cables, <strong>skin effect</strong> (proportional to <code>sqrt(f)</code>) and <strong>dielectric loss</strong> (proportional to <code>f</code>) attenuate high-frequency harmonics rapidly, closing the receiver&#x27;s eye via <strong>Inter-Symbol Interference (ISI)</strong>. Past ~28–32 Gbps per lane, keeping NRZ forces expensive ultra-low-loss laminates, shorter reach, or active retimers.</p>
+<figure><img src="../../assets/oscilloscope-eye-diagram.png" alt="Real digital oscilloscope eye diagram capture illustrating NRZ signal transitions and jitter margin (Source: Wikimedia Commons, CC BY-SA 3.0)" loading="lazy" decoding="async" /><figcaption>Real digital oscilloscope eye diagram capture illustrating NRZ signal transitions and jitter margin (Source: Wikimedia Commons, CC BY-SA 3.0)</figcaption></figure>
+<p>To keep scaling data rates without pushing Nyquist frequencies into unusable attenuation bands, modern SerDes architectures moved to <strong>multi-level Pulse Amplitude Modulation (PAM)</strong>—encoding more than 1 bit per symbol so the baud rate (and therefore the Nyquist frequency) stays lower:</p>
+<ul>
+<li><strong>PCIe 6.0 (64 GT/s per lane):</strong> Running NRZ would require 64 GBaud (<code>32 GHz</code> Nyquist). Switching to <strong>PAM4</strong> halves the symbol rate to <strong>32 GBaud</strong> (<code>16 GHz</code> Nyquist)—the exact same Nyquist frequency as PCIe 5.0!</li>
+<li><strong>USB4 Version 2.0 (80 Gbps symmetric = 2 × 40 Gbps lanes):</strong> Running <strong>25.6 GBaud PAM3</strong> keeps the Nyquist frequency at <strong>12.8 GHz</strong>, allowing existing passive 40 Gbps USB-C cables to carry double the bandwidth.</li>
+</ul>
+<hr />
+<h2>Core Signal-Integrity Trade-Off: NRZ vs PAM3 vs PAM4</h2>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>NRZ (PAM2)</th><th>PAM3</th><th>PAM4</th></tr></thead><tbody><tr><td><strong>Voltage Levels</strong></td><td>2 (<code>-1, +1</code>)</td><td>3 (<code>-1, 0, +1</code>)</td><td>4 (<code>-3, -1, +1, +3</code>)</td></tr><tr><td><strong>Vertical Eyes</strong></td><td>1</td><td>2</td><td>3</td></tr><tr><td><strong>Theoretical Bits / Symbol</strong></td><td><code>1.000</code> (<code>log2(2)</code>)</td><td><code>~1.585</code> (<code>log2(3)</code>)</td><td><code>2.000</code> (<code>log2(4)</code>)</td></tr><tr><td><strong>Practical Coding Efficiency</strong></td><td><code>1.00</code> (before line coding)</td><td><code>1.50</code>–<code>1.57</code> (<code>3B2T</code> / <code>11B7T</code>)</td><td><code>2.00</code> (Gray-coded pairs)</td></tr><tr><td><strong>Eye Height (same Vpp)</strong></td><td><code>1.00 × Vpp</code></td><td><code>0.50 × Vpp</code></td><td><code>0.333 × Vpp</code></td></tr><tr><td><strong>Peak-to-Peak SNR Penalty vs NRZ</strong></td><td><code>0 dB</code></td><td><code>~6.02 dB</code> (<code>20·log10(2)</code>)</td><td><code>~9.54 dB</code> (<code>20·log10(3)</code>)</td></tr><tr><td><strong>FEC / Equalization Overhead</strong></td><td>Optional / light</td><td>Moderate (CTLE/DFE + light FEC)</td><td>Mandatory (ADC/DSP + strong FEC)</td></tr></tbody></table></div>
+<blockquote><p><strong>The key engineering intuition:</strong> At equal peak-to-peak transmitter swing (<code>Vpp</code>), PAM4 doubles bit density per baud but compresses each of its 3 vertical eyes to <strong>one-third</strong> of NRZ (<code>20·log10(1/3) = -9.54 dB</code> SNR penalty). PAM3 sacrifices ~21% of PAM4&#x27;s theoretical spectral efficiency (<code>1.585</code> vs <code>2.0</code> bits/symbol) to recover <strong>~3.5 dB of vertical eye height</strong> (<code>-6.02 dB</code> vs <code>-9.54 dB</code>), making it far more tolerant of crosstalk, reflections, and low-cost connectors.</p></blockquote>
+<figure><img src="../../assets/pam-eye-comparison.svg" alt="NRZ vs PAM3 vs PAM4 vertical eye opening and SNR penalty comparison" loading="lazy" decoding="async" /><figcaption>NRZ vs PAM3 vs PAM4 vertical eye opening and SNR penalty comparison</figcaption></figure>
+<hr />
+<h2>Line Coding: Ternary Block Mapping (PAM3) vs Gray Coding (PAM4)</h2>
+<h3>How PAM3 Maps Binary Bits to Ternary Symbols (&quot;Trits&quot;)</h3>
+<p>Because <code>3</code> is not a power of <code>2</code>, a single PAM3 symbol cannot represent an integer number of bits. Instead, PAM3 PHYs group multiple bits across multiple Unit Intervals:</p>
+<ul>
+<li><strong><code>3B2T</code> (IEEE 802.3bp 1000BASE-T1 &amp; GDDR7):</strong> Two ternary symbols provide <code>3^2 = 9</code> unique combinations, which cleanly encode <strong>3 binary bits</strong> (<code>2^3 = 8</code> data states) with <strong>1 spare state</strong> reserved for control, framing, or DC-balance management (<code>1.50</code> bits/symbol).</li>
+<li><strong><code>11B7T</code> (USB4 Version 2.0):</strong> Seven ternary symbols provide <code>3^7 = 2,187</code> combinations, encoding <strong>11 binary bits</strong> (<code>2^11 = 2,048</code> states) with 139 spare codewords for disparity control and run-length limiting—achieving <code>11/7 ≈ 1.571</code> bits/symbol (<strong>&gt;99% of the theoretical <code>log2(3)</code> limit</strong>).</li>
+</ul>
+<h3>Why PAM4 Mandates Gray Coding</h3>
+<p>In PAM4, the most probable slicing error caused by additive Gaussian noise or residual ISI is misreading a voltage level as one of its <strong>immediate neighbors</strong>. If binary encoding (<code>00, 01, 10, 11</code>) were used linearly, a single-level error between <code>01</code> and <code>10</code> would flip <strong>both bits</strong>. Gray coding solves this so adjacent levels differ by exactly 1 bit:</p>
+<pre><code class="language-text">Voltage Level:   -3      -1      +1      +3
+Gray Mapping:    00      01      11      10
+Adjacent Diff:       1b      1b      1b</code></pre>
+<p>With Gray coding, <code>BER ≈ SER / 2</code> at high SNR, cutting effective bit errors nearly in half before Forward Error Correction even runs.</p>
+<hr />
+<h2>Equalization, Receiver Architecture &amp; Mandatory FEC</h2>
+<p>Compressing vertical eyes by <code>6–9.5 dB</code> also makes links far more sensitive to <strong>nonlinearities</strong> (transmitter RLM — Ratio of Level Mismatch), <strong>jitter</strong>, and <strong>reflections</strong>. Modern PHYs combine three layers of defense:</p>
+<ol>
+<li><strong>Transmit Pre-Emphasis (TX FFE):</strong> A 3- to 5-tap Feed-Forward Equalizer boosts high-frequency transitions at the transmitter to pre-compensate for channel roll-off.</li>
+<li><strong>Receiver Equalization (CTLE + DFE / ADC-DSP):</strong></li>
+</ol>
+<ul>
+<li>PAM3 links (like GDDR7 and USB4 v2) can often close the eye with analog <strong>CTLE</strong> (Continuous-Time Linear Equalizer) + <strong>DFE</strong> (Decision Feedback Equalizer), keeping silicon area and picojoules-per-bit low.</li>
+<li>100G/lane+ PAM4 links (IEEE 802.3ck / 802.3dj) typically move to <strong>ADC + DSP</strong> receivers, sampling the waveform digitally to run deep FFE + MLSE/Viterbi equalization at the cost of higher power and latency.</li>
+</ul>
+<ol>
+<li><strong>Forward Error Correction (FEC):</strong></li>
+</ol>
+<ul>
+<li>Raw <strong>pre-FEC BER</strong> on a 100G PAM4 link is often around <code>1e-4</code> to <code>1e-5</code>—completely unusable for raw packets.</li>
+<li><strong>400G/800G Ethernet</strong> uses <strong>Reed-Solomon RS(544, 514)</strong> KP4-FEC (~100 ns latency) to drive <strong>post-FEC BER below <code>1e-15</code></strong>.</li>
+<li><strong>PCIe 6.0</strong> cannot tolerate Ethernet-style 100 ns FEC latency on memory loads/stores, so it introduces fixed 256-byte <strong>Flit mode</strong> with a lightweight, low-latency FEC (&lt;10 ns) backed by link-level CRC retry.</li>
+</ul>
+<hr />
+<h2>Where Each Scheme Wins in Production Protocols</h2>
+<figure><img src="../../assets/pam-protocols-map.svg" alt="High-speed protocol landscape mapping NRZ, PAM3, and PAM4 across lane rates" loading="lazy" decoding="async" /><figcaption>High-speed protocol landscape mapping NRZ, PAM3, and PAM4 across lane rates</figcaption></figure>
+<ul>
+<li><strong>PAM3 Production Standards:</strong></li>
+<li><strong>USB4 Version 2.0:</strong> <code>25.6 GBaud</code> PAM3 (<code>11B7T</code>) achieving 80 Gbps symmetric (or 120/40 Gbps asymmetric) over existing certified passive USB-C cables.</li>
+<li><strong>GDDR7 (JEDEC JESD239):</strong> <code>3 bits / 2 UI</code> PAM3 delivering 32–48 Gbps/pin with lower thermal and power-per-bit overhead than GDDR6X&#x27;s PAM4.</li>
+<li><strong>1000BASE-T1 (IEEE 802.3bp):</strong> <code>750 MBaud</code> PAM3 (<code>3B2T</code>) over a single unshielded twisted pair for automotive EMC compliance.</li>
+<li><strong>PAM4 Production Standards:</strong></li>
+<li><strong>IEEE 802.3bs &amp; 802.3ck (400G / 800G Ethernet):</strong> <code>26.5625 GBaud</code> (50G/lane) and <code>53.125 GBaud</code> (100G/lane) PAM4 with mandatory RS(544, 514) FEC.</li>
+<li><strong>PCI Express 6.0:</strong> <code>32 GBaud</code> PAM4 delivering 64 GT/s per lane (~128 GB/s bidirectional on x16) using Flit mode + lightweight FEC.</li>
+<li><strong>IEEE 802.3dj (200G/lane Ethernet):</strong> Pushes PAM4 past 106 GBaud with ADC/DSP equalization and concatenated FEC.</li>
+</ul>
+<hr />
+<h2>Practical Takeaways for Hardware &amp; Infrastructure Design</h2>
+<ol>
+<li><strong>Insertion-Loss Dominated Channels:</strong> Choose <strong>PAM4</strong> when high-frequency loss is the primary bottleneck and the system budget supports DSP equalization + FEC (datacenter fabrics, PCIe 6.0, optical transceivers).</li>
+<li><strong>Power, Latency &amp; Legacy-Cable Budgets:</strong> Choose <strong>PAM3</strong> when reusing bandwidth-limited copper interconnects or minimizing transceiver power/area (USB4 v2, GDDR7, automotive single-pair Ethernet).</li>
+<li><strong>System-Level Budget Matters More Than Raw Modulation:</strong> Always evaluate <strong>pJ/bit</strong>, <strong>FEC latency</strong>, <strong>RLM linearity</strong>, and <strong>channel return loss</strong> together—moving from PAM3 to PAM4 buys ~26% more bits/Hz, but costs ~3.5 dB of SNR margin and significantly heavier receiver complexity.</li>
+</ol>
+<hr />
+<h2>Verified Open-Access References</h2>
+<ol>
+<li><strong>IEEE 802.3bs Public Task Force</strong> — <em>200 Gb/s and 400 Gb/s Ethernet (PAM4 &amp; RS-FEC Baseline Presentations)</em> — <a href="https://www.ieee802.org/3/bs/" rel="noopener noreferrer">ieee802.org/3/bs</a></li>
+<li><strong>IEEE 802.3ck Public Task Force</strong> — <em>100 Gb/s per Lane Electrical Interfaces (53.125 GBaud PAM4)</em> — <a href="https://www.ieee802.org/3/ck/" rel="noopener noreferrer">ieee802.org/3/ck</a></li>
+<li><strong>IEEE 802.3bp Public Task Force</strong> — <em>1000BASE-T1 Single Twisted-Pair Automotive Ethernet (PAM3 / 3B2T)</em> — <a href="https://www.ieee802.org/3/bp/" rel="noopener noreferrer">ieee802.org/3/bp</a></li>
+<li><strong>USB-IF Document Library</strong> — <em>USB4 Version 2.0 Public Specifications (PAM3 80 Gbps / 120 Gbps)</em> — <a href="https://www.usb.org/documents" rel="noopener noreferrer">usb.org/documents</a></li>
+<li><strong>Wikipedia — Pulse-Amplitude Modulation</strong> — <em>Mathematical overview of NRZ, PAM3, PAM4, and SNR trade-offs</em> — <a href="https://en.wikipedia.org/wiki/Pulse-amplitude_modulation" rel="noopener noreferrer">Pulse-amplitude modulation</a></li>
+<li><strong>Wikipedia — PCI Express (6.0)</strong> — <em>64 GT/s PAM4, Flit Mode, and Lightweight FEC architecture</em> — <a href="https://en.wikipedia.org/wiki/PCI_Express" rel="noopener noreferrer">PCI Express</a></li>
+<li><strong>Wikipedia — GDDR7 SDRAM</strong> — <em>Transition from GDDR6X PAM4 to GDDR7 PAM3 signaling</em> — <a href="https://en.wikipedia.org/wiki/GDDR7_SDRAM" rel="noopener noreferrer">GDDR7 SDRAM</a></li>
+<li><strong>Wikipedia — USB4 (Version 2.0)</strong> — <em>25.6 GBaud PAM3 physical layer over USB Type-C</em> — <a href="https://en.wikipedia.org/wiki/USB4" rel="noopener noreferrer">USB4</a></li>
+<li><strong>Wikimedia Commons (CC BY-SA 3.0)</strong> — <em>Real Oscilloscope Eye Diagram Capture (<code>File:Augendiagramm_oszi.png</code>)</em> — <a href="https://commons.wikimedia.org/wiki/File:Augendiagramm_oszi.png" rel="noopener noreferrer">Wikimedia Commons</a></li>
+</ol>
+    </div>
+
+    
+  </div>
+</article>
+
+    </main>
+
+    <footer class="nerv-footer">
+      <span>BLOG.FEDERICOROSSI.COM.AR // FEDERICO ROSSI</span>
+      <span>BUILT WITH INFRA-HUB JINJA2 ENGINE · 2026-12-26 18:27 UTC</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>MAGI FIELD LOGS</title>
+    <link>https://blog.federicorossi.com.ar/</link>
+    <description>Engineering notes on ROS 2, DevOps, Linux, and homelab infrastructure.</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 26 Dec 2026 18:27:19 +0000</lastBuildDate>
+    <item>
+      <title>PAM3 vs PAM4 in High-Speed Signaling &amp; Modern Protocols</title>
+      <link>https://blog.federicorossi.com.ar/posts/pam3-vs-pam4-signaling/</link>
+      <guid>https://blog.federicorossi.com.ar/posts/pam3-vs-pam4-signaling/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A technical deep dive into 3-level (PAM3) and 4-level (PAM4) Pulse Amplitude Modulation: Nyquist bandwidth savings, SNR penalties, ternary block coding (3B2T/11B7T), Gray coding, SerDes equalization, FEC, and adoption across USB4 v2, GDDR7, 1000BASE-T1, PCIe 6.0, and 400G/800G Ethernet.</description>
+    </item>
+  </channel>
+</rss>
