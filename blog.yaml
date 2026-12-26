@@ -1,0 +1,19 @@
+title: "MAGI FIELD LOGS"
+domain: "blog.federicorossi.com.ar"
+parent_url: "https://federicorossi.com.ar"
+author: "Federico Rossi"
+description: "Engineering notes on ROS 2, DevOps, Linux, and homelab infrastructure."
+language: "en"
+theme: "evangelion"
+og_image: "https://federicorossi.com.ar/og-image.png"
+nav_links:
+  - label: "CV ↗"
+    url: "https://cv.federicorossi.com.ar"
+  - label: "GITHUB ↗"
+    url: "https://github.com/KmoM88"
+features:
+  rss: true
+  sitemap: true
+  tags: true
+  reading_time: true
+  social_share: true

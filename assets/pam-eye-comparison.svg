@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  <rect width="920" height="340" fill="#07080a"/>
+  <rect x="12" y="12" width="896" height="316" fill="#0d0f13" stroke="#ff9900" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="28" y="40" fill="#ff9900" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="14" letter-spacing="1.5">FIG 01 // VERTICAL EYE OPENING COMPARISON AT EQUAL PEAK-TO-PEAK SWING (Vpp)</text>
+
+  <!-- NRZ (1 Eye) -->
+  <g transform="translate(28, 62)">
+    <rect width="270" height="240" fill="#050608" stroke="#ff9900" stroke-opacity="0.3"/>
+    <text x="14" y="24" fill="#39ff14" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="13">NRZ (PAM2) · 1.0 bit/sym</text>
+    <text x="14" y="42" fill="#a6957c" font-family="DejaVu Sans Mono, monospace" font-size="11">Eye Height: 1.00 Vpp (0 dB ref)</text>
+    <!-- Eye curves -->
+    <path d="M24 72 C 70 72, 95 198, 135 198 C 175 198, 200 72, 246 72" fill="none" stroke="#39ff14" stroke-width="2.5"/>
+    <path d="M24 198 C 70 198, 95 72, 135 72 C 175 72, 200 198, 246 198" fill="none" stroke="#39ff14" stroke-width="2.5"/>
+    <line x1="24" y1="72" x2="246" y2="72" stroke="#39ff14" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+    <line x1="24" y1="198" x2="246" y2="198" stroke="#39ff14" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+    <line x1="135" y1="78" x2="135" y2="192" stroke="#ff9900" stroke-width="2"/>
+    <text x="144" y="139" fill="#ff9900" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="12">1 EYE</text>
+    <text x="14" y="226" fill="#a6957c" font-family="DejaVu Sans Mono, monospace" font-size="11">Levels: -1, +1</text>
+  </g>
+
+  <!-- PAM3 (2 Eyes) -->
+  <g transform="translate(325, 62)">
+    <rect width="270" height="240" fill="#050608" stroke="#ff9900" stroke-opacity="0.3"/>
+    <text x="14" y="24" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="13">PAM3 · ~1.585 bits/sym</text>
+    <text x="14" y="42" fill="#a6957c" font-family="DejaVu Sans Mono, monospace" font-size="11">Eye Height: 0.50 Vpp (-6.02 dB)</text>
+    <!-- Upper eye -->
+    <path d="M24 72 C 75 72, 95 135, 135 135 C 175 135, 195 72, 246 72" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+    <path d="M24 135 C 75 135, 95 72, 135 72 C 175 72, 195 135, 246 135" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+    <!-- Lower eye -->
+    <path d="M24 135 C 75 135, 95 198, 135 198 C 175 198, 195 135, 246 135" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+    <path d="M24 198 C 75 198, 95 135, 135 135 C 175 135, 195 198, 246 198" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+    <line x1="135" y1="78" x2="135" y2="129" stroke="#ff9900" stroke-width="2"/>
+    <line x1="135" y1="141" x2="135" y2="192" stroke="#ff9900" stroke-width="2"/>
+    <text x="144" y="108" fill="#ff9900" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="11">EYE 1</text>
+    <text x="144" y="170" fill="#ff9900" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="11">EYE 2</text>
+    <text x="14" y="226" fill="#a6957c" font-family="DejaVu Sans Mono, monospace" font-size="11">Levels: -1, 0, +1 (USB4 v2, GDDR7)</text>
+  </g>
+
+  <!-- PAM4 (3 Eyes) -->
+  <g transform="translate(622, 62)">
+    <rect width="270" height="240" fill="#050608" stroke="#ff9900" stroke-opacity="0.3"/>
+    <text x="14" y="24" fill="#ff9900" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="13">PAM4 · 2.0 bits/sym</text>
+    <text x="14" y="42" fill="#ff2a2a" font-family="DejaVu Sans Mono, monospace" font-size="11">Eye Height: 0.33 Vpp (-9.54 dB)</text>
+    <!-- 3 stacked eyes -->
+    <path d="M24 72 C 75 72, 95 114, 135 114 C 175 114, 195 72, 246 72" fill="none" stroke="#ff9900" stroke-width="2"/>
+    <path d="M24 114 C 75 114, 95 72, 135 72 C 175 72, 195 114, 246 114" fill="none" stroke="#ff9900" stroke-width="2"/>
+    <path d="M24 114 C 75 114, 95 156, 135 156 C 175 156, 195 114, 246 114" fill="none" stroke="#ff9900" stroke-width="2"/>
+    <path d="M24 156 C 75 156, 95 114, 135 114 C 175 114, 195 156, 246 156" fill="none" stroke="#ff9900" stroke-width="2"/>
+    <path d="M24 156 C 75 156, 95 198, 135 198 C 175 198, 195 156, 246 156" fill="none" stroke="#ff9900" stroke-width="2"/>
+    <path d="M24 198 C 75 198, 95 156, 135 156 C 175 156, 195 198, 246 198" fill="none" stroke="#ff9900" stroke-width="2"/>
+    <text x="144" y="96" fill="#ff2a2a" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="10">11/10</text>
+    <text x="144" y="139" fill="#ff2a2a" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="10">10/01</text>
+    <text x="144" y="181" fill="#ff2a2a" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="10">01/00</text>
+    <text x="14" y="226" fill="#a6957c" font-family="DejaVu Sans Mono, monospace" font-size="11">Levels: -3,-1,+1,+3 (PCIe 6, 400G)</text>
+  </g>
+</svg>
