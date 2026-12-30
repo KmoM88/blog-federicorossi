@@ -6,11 +6,7 @@ description: "Engineering notes on ROS 2, DevOps, Linux, and homelab infrastruct
 language: "en"
 theme: "evangelion"
 og_image: "https://federicorossi.com.ar/og-image.png"
-nav_links:
-  - label: "CV ↗"
-    url: "https://cv.federicorossi.com.ar"
-  - label: "GITHUB ↗"
-    url: "https://github.com/KmoM88"
+nav_links: []
 features:
   rss: true
   sitemap: true
