@@ -12,8 +12,6 @@
 - Author: Federico Rossi
 - Summary: Technical study notes on Artificial Intelligence (IA) in small businesses (SMEs/PyMEs): empirical adoption and productivity evidence, SaaS vs. RAG vs. on-prem open-weight architectures, total cost of ownership, and lean NIST/OWASP security controls.
 
-<!-- Editorial profile: voice=technical-study-notes | audience=Technical readers and practitioners -->
-
 ## Key Takeaways
 
 - **Adoption is climbing, but the SME–enterprise gap is structural:** Real-time federal tracking from the U.S. Census Bureau's [Business Trends and Outlook Survey (BTOS)](https://www.census.gov/hfp/btos/data) and official EU enterprise statistics from [Eurostat](https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises) show that while baseline AI (*Inteligencia Artificial*, IA) usage in small and medium-sized enterprises (SMEs / PyMEs) has accelerated via off-the-shelf tools, deep operational integration lags far behind large firms due to scarce in-house technical expertise, lower data readiness, and ongoing maintenance overhead.

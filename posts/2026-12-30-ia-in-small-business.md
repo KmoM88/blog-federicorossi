@@ -12,12 +12,11 @@ tags:
 - ia
 - pymes
 - optimization
+slug: ia-in-small-business
 social_copy: New technical study notes on Artificial Intelligence (IA) in small businesses—empirical
   adoption data, RAG vs. on-prem open-weight stacks, and lean NIST/OWASP guardrails
   at blog.federicorossi.com.ar.
 ---
-
-<!-- Editorial profile: voice=technical-study-notes | audience=Technical readers and practitioners -->
 
 ## Key Takeaways
 
