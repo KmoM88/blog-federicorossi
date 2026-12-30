@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "blog.yaml"
+      - "posts/**"
+      - "assets/**"
+      - "docs/**"
+      - ".github/workflows/ci.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  blog-checks:
+    name: Blog Content & Static Build Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify static output, SEO/GEO artifacts & post frontmatter
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          required = [
+              "blog.yaml",
+              "docs/index.html",
+              "docs/CNAME",
+              "docs/feed.xml",
+              "docs/sitemap.xml",
+              "docs/robots.txt",
+              "docs/llms.txt",
+              "docs/llms-full.txt",
+          ]
+          for rel in required:
+              p = Path(rel)
+              assert p.exists() and p.stat().st_size > 0, f"Missing or empty: {rel}"
+
+          fm_re = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
+          posts = sorted(Path("posts").glob("*.md"))
+          assert posts, "No Markdown posts found in posts/"
+          for md in posts:
+              text = md.read_text(encoding="utf-8")
+              m = fm_re.match(text)
+              assert m, f"{md}: missing YAML frontmatter"
+              fm = m.group(1)
+              for key in ("title:", "date:", "summary:"):
+                  assert key in fm, f"{md}: missing required frontmatter key {key}"
+          print(f"Verified {len(posts)} posts and {len(required)} static/SEO artifacts.")
+          PY
