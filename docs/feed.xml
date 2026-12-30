@@ -5,7 +5,14 @@
     <link>https://blog.federicorossi.com.ar/</link>
     <description>Engineering notes on ROS 2, DevOps, Linux, and homelab infrastructure.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 18:27:19 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 16:50:24 +0000</lastBuildDate>
+    <item>
+      <title>IA in small business</title>
+      <link>https://blog.federicorossi.com.ar/posts/ia-in-small-business/</link>
+      <guid>https://blog.federicorossi.com.ar/posts/ia-in-small-business/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Technical study notes on Artificial Intelligence (IA) in small businesses (SMEs/PyMEs): empirical adoption and productivity evidence, SaaS vs. RAG vs. on-prem open-weight architectures, total cost of ownership, and lean NIST/OWASP security controls.</description>
+    </item>
     <item>
       <title>PAM3 vs PAM4 in High-Speed Signaling &amp; Modern Protocols</title>
       <link>https://blog.federicorossi.com.ar/posts/pam3-vs-pam4-signaling/</link>
