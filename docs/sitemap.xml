@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://blog.federicorossi.com.ar/</loc></url>
+  <url><loc>https://blog.federicorossi.com.ar/posts/ia-in-small-business/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://blog.federicorossi.com.ar/posts/pam3-vs-pam4-signaling/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://blog.federicorossi.com.ar/tags/electronics/</loc></url>
+  <url><loc>https://blog.federicorossi.com.ar/tags/ia/</loc></url>
+  <url><loc>https://blog.federicorossi.com.ar/tags/optimization/</loc></url>
   <url><loc>https://blog.federicorossi.com.ar/tags/pam3/</loc></url>
   <url><loc>https://blog.federicorossi.com.ar/tags/pam4/</loc></url>
   <url><loc>https://blog.federicorossi.com.ar/tags/protocols/</loc></url>
+  <url><loc>https://blog.federicorossi.com.ar/tags/pymes/</loc></url>
   <url><loc>https://blog.federicorossi.com.ar/tags/serdes/</loc></url>
   <url><loc>https://blog.federicorossi.com.ar/tags/signal-integrity/</loc></url>
 </urlset>

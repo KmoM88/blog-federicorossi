@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080a" />
+    <title>IA in small business // MAGI FIELD LOGS</title>
+    <link rel="canonical" href="https://blog.federicorossi.com.ar/posts/ia-in-small-business/" />
+    <meta name="description" content="Technical study notes on Artificial Intelligence (IA) in small businesses (SMEs/PyMEs): empirical adoption and productivity evidence, SaaS vs. RAG vs. on-prem open-weight architectures, total cost of ownership, and lean NIST/OWASP security controls." />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "IA in small business", "description": "Technical study notes on Artificial Intelligence (IA) in small businesses (SMEs/PyMEs): empirical adoption and productivity evidence, SaaS vs. RAG vs. on-prem open-weight architectures, total cost of ownership, and lean NIST/OWASP security controls.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Federico Rossi", "url": "https://federicorossi.com.ar"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://blog.federicorossi.com.ar/posts/ia-in-small-business/"}, "url": "https://blog.federicorossi.com.ar/posts/ia-in-small-business/", "keywords": "ia, pymes, optimization", "image": "https://federicorossi.com.ar/og-image.png"}</script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307080a'/%3E%3Cpolygon points='32,6 56,20 56,44 32,58 8,44 8,20' fill='none' stroke='%23ff9900' stroke-width='4'/%3E%3Cpolygon points='32,16 46,42 18,42' fill='none' stroke='%23ff2a2a' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23ff9900'/%3E%3C/svg%3E"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="MAGI FIELD LOGS" />
+    <meta property="og:title" content="IA in small business" />
+    <meta property="og:description" content="Technical study notes on Artificial Intelligence (IA) in small businesses (SMEs/PyMEs): empirical adoption and productivity evidence, SaaS vs. RAG vs. on-prem open-weight architectures, total cost of ownership, and lean NIST/OWASP security controls." />
+    <meta property="og:image" content="https://federicorossi.com.ar/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <link rel="alternate" type="application/rss+xml" title="MAGI FIELD LOGS RSS" href="../../feed.xml" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@500;700&family=Playfair+Display:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <div class="crt-scanlines" aria-hidden="true"></div>
+    <header class="nerv-header">
+      <a href="../../" class="header-left">
+        <span class="badge-alert">NERV // 記事ログ</span>
+        <span class="header-code">MAGI FIELD LOGS</span>
+      </a>
+      <nav class="header-nav" aria-label="Blog navigation">
+        <a href="https://federicorossi.com.ar" rel="noopener noreferrer">HOME ↗</a>
+        
+        <a href="https://cv.federicorossi.com.ar" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        
+        <a href="https://github.com/KmoM88" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        
+        
+        <a href="../../feed.xml">RSS</a>
+        
+      </nav>
+    </header>
+    <div class="hazard-strip" aria-hidden="true"></div>
+
+    <main class="blog-wrap">
+      
+<article class="panel">
+  <div class="panel-bar">
+    <a href="../../" class="back-link">← ALL TRANSMISSIONS</a>
+    <span class="status-ok">2026-12-30 · 12 MIN</span>
+  </div>
+  <div class="panel-body post-article">
+    <header class="article-head">
+      
+      <h1 class="blog-title">IA in small business</h1>
+      <p class="article-summary">Technical study notes on Artificial Intelligence (IA) in small businesses (SMEs/PyMEs): empirical adoption and productivity evidence, SaaS vs. RAG vs. on-prem open-weight architectures, total cost of ownership, and lean NIST/OWASP security controls.</p>
+      
+      <div class="tag-bar">
+        
+        <a class="tag-chip" href="../../tags/ia/">#ia</a>
+        
+        <a class="tag-chip" href="../../tags/pymes/">#pymes</a>
+        
+        <a class="tag-chip" href="../../tags/optimization/">#optimization</a>
+        
+      </div>
+      
+    </header>
+
+    <div class="prose">
+      <p>&lt;!-- Editorial profile: voice=technical-study-notes | audience=Technical readers and practitioners --&gt;</p>
+<h2>Key Takeaways</h2>
+<ul>
+<li><strong>Adoption is climbing, but the SME–enterprise gap is structural:</strong> Real-time federal tracking from the U.S. Census Bureau&#x27;s <a href="https://www.census.gov/hfp/btos/data" rel="noopener noreferrer">Business Trends and Outlook Survey (BTOS)</a> and official EU enterprise statistics from <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises" rel="noopener noreferrer">Eurostat</a> show that while baseline AI (<em>Inteligencia Artificial</em>, IA) usage in small and medium-sized enterprises (SMEs / PyMEs) has accelerated via off-the-shelf tools, deep operational integration lags far behind large firms due to scarce in-house technical expertise, lower data readiness, and ongoing maintenance overhead.</li>
+<li><strong>Productivity gains compress the skill curve:</strong> In a landmark field study of over 5,000 customer-support agents (<em>Generative AI at Work</em>, <a href="https://arxiv.org/abs/2304.11771" rel="noopener noreferrer">arXiv:2304.11771</a>), Brynjolfsson, Li, and Raymond measured an average <strong>14–15%</strong> increase in issues resolved per hour—with novice and lower-skilled workers improving by up to <strong>34%</strong>, while experienced staff saw minimal speedups. For small businesses with lean onboarding budgets, AI acts primarily as a tacit-knowledge equalizer rather than a replacement for senior specialists.</li>
+<li><strong>Architecture beats model size:</strong> Most small businesses do not need to train or fine-tune foundation models. Pairing a versioned <strong>Retrieval-Augmented Generation (RAG)</strong> index (<a href="https://arxiv.org/abs/2005.11401" rel="noopener noreferrer">arXiv:2005.11401</a>) with either a zero-data-retention cloud API or a quantized open-weight server (<code>llama.cpp</code> / <code>vLLM</code>) solves the majority of operational workflows while keeping total cost of ownership (TCO) predictable.</li>
+<li><strong>Zero-headcount governance is mandatory from day one:</strong> Small teams cannot afford dedicated AI security engineers, which makes lightweight, deterministic guardrails—aligned with the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener noreferrer">NIST AI Risk Management Framework (AI RMF 1.0)</a> and the <a href="https://genai.owasp.org/llm-top-10/" rel="noopener noreferrer">OWASP Top 10 for LLM Applications</a>—essential before connecting any model to ERP, billing, or customer data.</li>
+</ul>
+<hr />
+<h2>Empirical Baseline: Adoption, Productivity &amp; Structural Bottlenecks</h2>
+<p>Before selecting inference engines or vector databases, small-business technical leads should ground their expectations in empirical data rather than vendor benchmarks:</p>
+<ol>
+<li><strong>Firm-Size Scaling Effect (U.S. Census BTOS, Eurostat &amp; SME Studies):</strong></li>
+</ol>
+<ul>
+<li>Biweekly experimental statistics from the U.S. Census Bureau (<a href="https://www.census.gov/hfp/btos/data" rel="noopener noreferrer">BTOS Data Portal</a>) consistently demonstrate that active AI use scales strongly with firm size and sector. Large enterprises (250+ employees) and knowledge-intensive industries (Information, Professional Services) adopt at substantially higher rates than micro-businesses and traditional sectors (construction, retail, hospitality, transport).</li>
+<li>Official European Union statistics (<a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises" rel="noopener noreferrer">Eurostat — <em>Use of Artificial Intelligence in Enterprises</em></a>) confirm the same structural divide: large enterprises lead adoption by a wide margin, while small enterprises cite <strong>lack of specialized in-house expertise</strong> as a primary barrier even ahead of direct software cost. Across firms that do adopt, language-centric tasks—text mining, written/code generation, and speech-to-text—dominate production usage.</li>
+<li>Recent open-access SME implementation studies (<a href="https://arxiv.org/abs/2408.11825" rel="noopener noreferrer">Hussain &amp; Rizwan, arXiv:2408.11825</a>; <a href="https://arxiv.org/abs/2501.08184" rel="noopener noreferrer">Proietti &amp; Magnani, arXiv:2501.08184</a>) emphasize that SMEs operate with smaller, noisier, and less standardized datasets than large enterprises, making <strong>phased, low-cost, task-specific rollouts</strong> far more viable than monolithic AI transformations.</li>
+</ul>
+<ol>
+<li><strong>Where Value Actually Materializes (Empirical Productivity):</strong></li>
+</ol>
+<ul>
+<li>Brynjolfsson, Li, and Raymond (<a href="https://arxiv.org/abs/2304.11771" rel="noopener noreferrer">arXiv:2304.11771</a>) found that conversational AI assistants codify the best practices of top performers and transfer them to newer employees—cutting ramp-up time, improving customer sentiment, and reducing staff turnover.</li>
+<li><strong>Operational implication for PyMEs/SMBs:</strong> High-ROI targets are repetitive, language-heavy, high-variance workflows where junior staff currently bottleneck senior owners—such as quote drafting from supplier catalogs, first-line support triage, invoice/PO reconciliation, and bilingual documentation.</li>
+</ul>
+<hr />
+<h2>Architecture &amp; Deployment Trade-Offs for Small Businesses</h2>
+<p>Small businesses typically converge on one of four technical patterns. Selecting the wrong tier either leaks sensitive data (under-engineering) or burns engineering hours maintaining idle GPU clusters (over-engineering).</p>
+<figure><img src="../../assets/smb-ai-architecture-tiers.svg" alt="SMB AI deployment tiers comparing embedded SaaS/API, hybrid API + local RAG, and on-prem open-weight architectures across CapEx, OpEx, privacy boundary, and staffing requirements (Original SVG diagram, CC0)" loading="lazy" decoding="async" /><figcaption>SMB AI deployment tiers comparing embedded SaaS/API, hybrid API + local RAG, and on-prem open-weight architectures across CapEx, OpEx, privacy boundary, and staffing requirements (Original SVG diagram, CC0)</figcaption></figure>
+<h3>Comparison of SMB AI Deployment Patterns</h3>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>Tier 1: Embedded SaaS / Managed API</th><th>Tier 2: Hybrid Cloud API + Local RAG</th><th>Tier 3: Self-Hosted Open-Weight (<code>llama.cpp</code> / <code>vLLM</code>)</th><th>Tier 4: Parameter-Efficient Fine-Tuning (LoRA)</th></tr></thead><tbody><tr><td><strong>Core Mechanism</strong></td><td>Off-the-shelf SaaS copilots or direct HTTPS calls to hosted frontier models</td><td>Local document index (vector + BM25) injecting top-$k$ chunks into a hosted API prompt</td><td>Open-weight 7B–32B models served locally via <a href="https://github.com/ggml-org/llama.cpp" rel="noopener noreferrer"><code>llama.cpp</code></a> (GGUF) or <a href="https://github.com/vllm-project/vllm" rel="noopener noreferrer"><code>vLLM</code></a> (PagedAttention)</td><td>Frozen base weights + low-rank adapter matrices (<a href="https://arxiv.org/abs/2106.09685" rel="noopener noreferrer">LoRA, arXiv:2106.09685</a>) trained on curated domain pairs</td></tr><tr><td><strong>CapEx / OpEx Profile</strong></td><td><code>$0</code> CapEx; predictable per-seat or per-token OpEx</td><td>Low CapEx (standard VPS/NAS); metered token OpEx</td><td><code>$2k–$15k</code> workstation/server GPU CapEx; electricity + sysadmin OpEx</td><td>Training GPU rental + dataset curation labor + inference hosting</td></tr><tr><td><strong>Data Residency &amp; Privacy</strong></td><td>Vendor-bound (requires commercial Zero-Data-Retention DPA)</td><td>Minimized exposure (only scrubbed top-$k$ snippets leave LAN)</td><td><strong>100% sovereign</strong> (air-gapped / LAN-only execution possible)</td><td>Sovereign if self-hosted; sensitive data baked into adapter weights</td></tr><tr><td><strong>Knowledge Freshness</strong></td><td>Static unless manually pasted</td><td><strong>Real-time</strong> (re-index updated PDFs/ERP rows in seconds)</td><td><strong>Real-time</strong> when paired with local RAG</td><td>Stale after training; requires periodic re-tuning</td></tr><tr><td><strong>Required Engineering Staff</strong></td><td><code>0</code> dedicated engineers (IT generalist / power user)</td><td><code>1</code> backend developer or Linux sysadmin</td><td><code>1</code> Linux/GPU sysadmin comfortable with CUDA/ROCm &amp; quantization</td><td>ML engineer + automated evaluation pipeline</td></tr><tr><td><strong>Best-Fit SMB Use Cases</strong></td><td>Email/proposal drafting, meeting summaries, CRM triage</td><td>Customer support KB, technical quoting, SOP &amp; contract search</td><td>Regulated verticals (tax, legal, health), high-volume batch OCR/JSON extraction</td><td>Strict domain formatting, specialized classification, or consistent brand tone at scale</td></tr></tbody></table></div>
+<blockquote><p><strong>Engineering rule of thumb:</strong> Treat <strong>RAG</strong> (non-parametric memory) as the default mechanism for <em>company facts</em> (prices, policies, inventory, client history), and reserve <strong>LoRA fine-tuning</strong> strictly for <em>behavioral or formatting adaptation</em> after a RAG baseline has been measured and proven insufficient.</p></blockquote>
+<hr />
+<h2>Reference Lean RAG &amp; Guardrail Architecture</h2>
+<p>In their foundational paper (<em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>, <a href="https://arxiv.org/abs/2005.11401" rel="noopener noreferrer">arXiv:2005.11401</a>), Lewis et al. demonstrated that decoupling <strong>parametric memory</strong> (model weights) from <strong>non-parametric memory</strong> (an external, inspectable index) reduces hallucinations, enables exact source provenance, and allows knowledge updates without retraining.</p>
+<p>For a small business running lean Linux infrastructure, a production-grade RAG pipeline does <strong>not</strong> require a distributed microservice mesh:</p>
+<figure><img src="../../assets/smb-ai-rag-pipeline.svg" alt="Reference lean SMB RAG and guardrail pipeline illustrating offline document ingestion with ACL tags, hybrid vector plus BM25 indexing, pre-inference PII scrubbing and prompt-injection checks, and human-in-the-loop audit outputs (Original SVG diagram, CC0)" loading="lazy" decoding="async" /><figcaption>Reference lean SMB RAG and guardrail pipeline illustrating offline document ingestion with ACL tags, hybrid vector plus BM25 indexing, pre-inference PII scrubbing and prompt-injection checks, and human-in-the-loop audit outputs (Original SVG diagram, CC0)</figcaption></figure>
+<h3>Practical Component Stack (Low-Ops Baseline)</h3>
+<ol>
+<li><strong>Storage &amp; Hybrid Retrieval:</strong> Avoid introducing a standalone managed vector database until corpus size exceeds hundreds of thousands of chunks. A single PostgreSQL instance with <code>pgvector</code> (or SQLite with FTS5 + vector extensions) provides ACID transactions, native <strong>Role-Based Access Control (ACL) filtering</strong> alongside embeddings, and hybrid <strong>BM25 + dense semantic search</strong>—crucial for exact part numbers, SKUs, and tax IDs that pure vector similarity frequently misses.</li>
+<li><strong>Inference Engine Selection (When Self-Hosting):</strong></li>
+</ol>
+<ul>
+<li><strong><a href="https://github.com/ggml-org/llama.cpp" rel="noopener noreferrer"><code>llama.cpp</code></a>:</strong> Ideal for micro-businesses, edge boxes, or single-office servers without datacenter GPUs. Its <strong>GGUF</strong> format and k-quant schemes (<code>Q4_K_M</code>, <code>Q5_K_M</code>, <code>Q8_0</code>) enable 7B–14B models to run efficiently on a single 12–24 GB consumer GPU or Apple Silicon unified memory with minimal idle power draw.</li>
+<li><strong><a href="https://github.com/vllm-project/vllm" rel="noopener noreferrer"><code>vLLM</code></a>:</strong> Preferred when an SMB serves <strong>concurrent users or batch queues</strong> on dedicated NVIDIA/AMD GPUs. Its <strong>PagedAttention</strong> KV-cache allocator and continuous batching maximize throughput per dollar under multi-user load while exposing a drop-in OpenAI-compatible HTTP endpoint.</li>
+</ul>
+<ol>
+<li><strong>Structured Outputs &amp; Provenance:</strong> Enforce JSON schemas for any downstream ERP/CRM integration and require inline document-ID citations in every staff-facing answer so reviewers can verify claims in one click.</li>
+</ol>
+<hr />
+<h2>Lightweight Risk Management &amp; Security Controls</h2>
+<p>Small businesses face asymmetric downside from AI failures: a single hallucinated pricing commitment, leaked client payroll file, or prompt-injected support bot can cause material legal and financial damage. Rather than inventing ad-hoc checklists, small teams can map the <a href="https://genai.owasp.org/llm-top-10/" rel="noopener noreferrer">OWASP Top 10 for LLM Applications</a> directly onto the four core functions of the <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener noreferrer">NIST AI RMF 1.0</a> (<em>Govern, Map, Measure, Manage</em>) and its <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" rel="noopener noreferrer">Generative AI Profile (NIST AI 600-1)</a>:</p>
+<div class="table-wrap"><table><thead><tr><th>Failure Mode (OWASP LLM Top 10)</th><th>SMB Concrete Risk Scenario</th><th>NIST AI RMF Function</th><th>Lean Technical Mitigation (Zero Extra Headcount)</th></tr></thead><tbody><tr><td><strong>LLM01: Prompt Injection</strong></td><td>A malicious customer email embeds hidden instructions telling a triage bot to issue a refund or exfiltrate CRM notes</td><td><strong>Map / Manage</strong></td><td>Separate system instructions from untrusted user text; strip HTML/hidden spans; never allow LLM output to invoke write APIs directly.</td></tr><tr><td><strong>LLM02: Sensitive Information Disclosure</strong></td><td>Employees paste client tax IDs, medical notes, or source code into consumer chat tiers that train on user inputs</td><td><strong>Govern / Manage</strong></td><td>Mandate commercial API tiers with Zero-Data-Retention DPAs or local <code>llama.cpp</code> inference; run regex/NER PII scrubbing before external API calls.</td></tr><tr><td><strong>LLM06: Excessive Agency</strong></td><td>An autonomous agent connected to accounting or email sends unapproved invoices or alters ERP stock levels</td><td><strong>Govern / Measure</strong></td><td>Enforce <strong>Human-in-the-Loop (HITL)</strong> approval queues for all state-mutating actions; grant read-only, least-privilege service tokens by default.</td></tr><tr><td><strong>LLM09: Misinformation / Hallucination</strong></td><td>A quoting assistant invents a discontinued SKU, wrong SLA term, or fabricated legal clause</td><td><strong>Measure / Manage</strong></td><td>Require RAG grounding with mandatory source citations; maintain a small 30–50 case regression &quot;golden set&quot; evaluated after every prompt or model change.</td></tr><tr><td><strong>LLM10: Unbounded Consumption</strong></td><td>A runaway loop or public chatbot widget exhausts monthly API credits overnight</td><td><strong>Manage</strong></td><td>Enforce strict per-user rate limits, hard monthly provider spend caps, maximum output token limits, and request-level cost logging.</td></tr></tbody></table></div>
+<hr />
+<h2>Phased Rollout Checklist for Small-Business Practitioners</h2>
+<ol>
+<li><strong>Audit Before Automating (Week 1):</strong> Measure baseline cycle time and error rate on <strong>one</strong> narrow, high-frequency workflow (e.g., support ticket drafting or supplier invoice parsing). If the underlying documents are scattered or outdated, fix document hygiene first—AI amplifies data disorder.</li>
+<li><strong>Establish a Data-Classification Boundary (Week 1–2):</strong> Classify business data into three buckets: <em>Public</em> (marketing, catalogs), <em>Internal</em> (SOPs, anonymized tickets), and <em>Restricted</em> (PII, payroll, credentials, legal contracts). Prohibit <em>Restricted</em> data from leaving the LAN unless covered by an enterprise DPA or processed on self-hosted open-weight models.</li>
+<li><strong>Ship a Read-Only Pilot with a Golden Evaluation Set (Week 3–4):</strong> Deploy Tier 1 or Tier 2 in <strong>draft-only (HITL)</strong> mode. Track three metrics weekly: <em>time saved per task</em>, <em>human edit distance / acceptance rate</em>, and <em>unit cost per completed task</em> (tokens + infra + review time).</li>
+<li><strong>Harden or Kill (Week 6+):</strong> Only graduate a pilot into daily operations if net time saved exceeds ongoing maintenance and review overhead. If token spend or privacy constraints dominate at scale, swap the OpenAI-compatible API endpoint to a local <code>llama.cpp</code> or <code>vLLM</code> host without rewriting application code.</li>
+</ol>
+<hr />
+<h2>Verified Open-Access References</h2>
+<ol>
+<li><strong>U.S. Census Bureau</strong> — <em>Business Trends and Outlook Survey (BTOS) — Experimental AI Adoption Data Portal</em> — <a href="https://www.census.gov/hfp/btos/data" rel="noopener noreferrer">census.gov/hfp/btos/data</a></li>
+<li><strong>Eurostat</strong> — <em>Use of Artificial Intelligence in Enterprises (EU Statistics Explained)</em> — <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises" rel="noopener noreferrer">ec.europa.eu/eurostat — AI in Enterprises</a></li>
+<li><strong>Hussain &amp; Rizwan (2024)</strong> — <em>Strategic AI Adoption in SMEs: A Prescriptive Framework</em> (arXiv:2408.11825) — <a href="https://arxiv.org/abs/2408.11825" rel="noopener noreferrer">arxiv.org/abs/2408.11825</a></li>
+<li><strong>Proietti &amp; Magnani (2025)</strong> — <em>Assessing AI Adoption and Digitalization in SMEs: A Framework for Implementation</em> (arXiv:2501.08184) — <a href="https://arxiv.org/abs/2501.08184" rel="noopener noreferrer">arxiv.org/abs/2501.08184</a></li>
+<li><strong>Erik Brynjolfsson, Danielle Li, Lindsey R. Raymond</strong> — <em>Generative AI at Work</em> (arXiv:2304.11771 / QJE 2025) — <a href="https://arxiv.org/abs/2304.11771" rel="noopener noreferrer">arxiv.org/abs/2304.11771</a></li>
+<li><strong>Patrick Lewis et al.</strong> — <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em> (arXiv:2005.11401) — <a href="https://arxiv.org/abs/2005.11401" rel="noopener noreferrer">arxiv.org/abs/2005.11401</a></li>
+<li><strong>Edward J. Hu et al.</strong> — <em>LoRA: Low-Rank Adaptation of Large Language Models</em> (arXiv:2106.09685) — <a href="https://arxiv.org/abs/2106.09685" rel="noopener noreferrer">arxiv.org/abs/2106.09685</a></li>
+<li><strong>NIST</strong> — <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0, NIST AI 100-1)</em> — <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener noreferrer">nist.gov/itl/ai-risk-management-framework</a></li>
+<li><strong>NIST</strong> — <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)</em> — <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" rel="noopener noreferrer">nist.gov — Generative AI Profile</a></li>
+<li><strong>OWASP GenAI Security Project</strong> — <em>OWASP Top 10 for Large Language Model Applications</em> — <a href="https://genai.owasp.org/llm-top-10/" rel="noopener noreferrer">genai.owasp.org/llm-top-10</a></li>
+<li><strong>ggml-org</strong> — <em><code>llama.cpp</code>: LLM Inference in C/C++ (GGUF &amp; Local Quantization)</em> — <a href="https://github.com/ggml-org/llama.cpp" rel="noopener noreferrer">github.com/ggml-org/llama.cpp</a></li>
+<li><strong>vLLM Project</strong> — <em><code>vLLM</code>: High-Throughput and Memory-Efficient Inference and Serving Engine (PagedAttention)</em> — <a href="https://github.com/vllm-project/vllm" rel="noopener noreferrer">github.com/vllm-project/vllm</a></li>
+</ol>
+    </div>
+
+    
+    <nav class="post-pager" aria-label="Adjacent posts">
+      <div></div>
+      <div><a href="../pam3-vs-pam4-signaling/">PAM3 vs PAM4 in High-Speed Signaling &amp; Modern Protocols →</a></div>
+    </nav>
+    
+  </div>
+</article>
+
+    </main>
+
+    <footer class="nerv-footer">
+      <span>BLOG.FEDERICOROSSI.COM.AR // FEDERICO ROSSI</span>
+      <span>BUILT WITH INFRA-HUB JINJA2 ENGINE · 2026-12-30 16:50 UTC</span>
+    </footer>
+    
+  </body>
+</html>
