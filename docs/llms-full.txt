@@ -1,6 +1,6 @@
 # MAGI FIELD LOGS — Full Text Archive
 
-> Engineering notes on ROS 2, DevOps, Linux, and homelab infrastructure.
+> Engineering blog on ROS 2, DevOps, Linux, and homelab infrastructure.
 
 
 ---
